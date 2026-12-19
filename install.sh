@@ -75,31 +75,46 @@ echo "=========================================================="
 echo "Installation prefix: $PREFIX"
 echo ""
 
-# 1. Check prerequisites
-if ! command -v dotnet >/dev/null 2>&1; then
-    echo "❌ Error: 'dotnet' SDK / runtime is not installed or not found in PATH."
-    echo "   Please install .NET 10 (or later): https://dotnet.microsoft.com/download"
+# 1. Install prebuilt binaries (KDE Store / release tarball) or build from source
+if [ -d "$SCRIPT_DIR/lib/cli" ] && [ -d "$SCRIPT_DIR/lib/daemon" ] && [ -d "$SCRIPT_DIR/lib/gui" ]; then
+    echo "📦 Found prebuilt binaries in $SCRIPT_DIR/lib — installing without compiling..."
+    rm -rf "$INSTALL_LIB/cli" "$INSTALL_LIB/daemon" "$INSTALL_LIB/gui"
+    mkdir -p "$INSTALL_LIB"
+    cp -a "$SCRIPT_DIR/lib/cli" "$INSTALL_LIB/cli"
+    cp -a "$SCRIPT_DIR/lib/daemon" "$INSTALL_LIB/daemon"
+    cp -a "$SCRIPT_DIR/lib/gui" "$INSTALL_LIB/gui"
+    chmod +x \
+        "$INSTALL_LIB/cli/QuackQuackSearch.Cli" \
+        "$INSTALL_LIB/daemon/QuackQuackSearch.Daemon" \
+        "$INSTALL_LIB/gui/QuackQuackSearch.Gui"
+elif [ -d "$SCRIPT_DIR/src" ]; then
+    if ! command -v dotnet >/dev/null 2>&1; then
+        echo "❌ Error: 'dotnet' SDK / runtime is not installed or not found in PATH."
+        echo "   Please install .NET 11 (or later): https://dotnet.microsoft.com/download"
+        exit 1
+    fi
+
+    DOTNET_VERSION=$(dotnet --version)
+    echo "✓ Found .NET: $DOTNET_VERSION"
+
+    echo ""
+    echo "🔨 Compiling and publishing Release binaries..."
+
+    echo "   -> Building CLI (QuackQuackSearch.Cli)..."
+    dotnet publish "$SCRIPT_DIR/src/QuackQuackSearch.Cli/QuackQuackSearch.Cli.csproj" \
+        -c Release -o "$INSTALL_LIB/cli" --nologo -v q
+
+    echo "   -> Building Daemon (QuackQuackSearch.Daemon)..."
+    dotnet publish "$SCRIPT_DIR/src/QuackQuackSearch.Daemon/QuackQuackSearch.Daemon.csproj" \
+        -c Release -o "$INSTALL_LIB/daemon" --nologo -v q
+
+    echo "   -> Building GUI (QuackQuackSearch.Gui)..."
+    dotnet publish "$SCRIPT_DIR/src/QuackQuackSearch.Gui/QuackQuackSearch.Gui.csproj" \
+        -c Release -o "$INSTALL_LIB/gui" --nologo -v q
+else
+    echo "❌ Error: Neither prebuilt binaries (lib/{cli,daemon,gui}) nor source code (src/) were found in $SCRIPT_DIR."
     exit 1
 fi
-
-DOTNET_VERSION=$(dotnet --version)
-echo "✓ Found .NET: $DOTNET_VERSION"
-
-# 2. Build and publish projects in Release mode
-echo ""
-echo "🔨 Compiling and publishing Release binaries..."
-
-echo "   -> Building CLI (QuackQuackSearch.Cli)..."
-dotnet publish "$SCRIPT_DIR/src/QuackQuackSearch.Cli/QuackQuackSearch.Cli.csproj" \
-    -c Release -o "$INSTALL_LIB/cli" --nologo -v q
-
-echo "   -> Building Daemon (QuackQuackSearch.Daemon)..."
-dotnet publish "$SCRIPT_DIR/src/QuackQuackSearch.Daemon/QuackQuackSearch.Daemon.csproj" \
-    -c Release -o "$INSTALL_LIB/daemon" --nologo -v q
-
-echo "   -> Building GUI (QuackQuackSearch.Gui)..."
-dotnet publish "$SCRIPT_DIR/src/QuackQuackSearch.Gui/QuackQuackSearch.Gui.csproj" \
-    -c Release -o "$INSTALL_LIB/gui" --nologo -v q
 
 # 3. Create symlinks in bin
 echo ""

@@ -7,7 +7,7 @@
 # 🦆 QuackQuackSearch (qqs)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![.NET](https://img.shields.io/badge/.NET-10.0-purple.svg)](https://dotnet.microsoft.com/)
+[![.NET](https://img.shields.io/badge/.NET-11.0-purple.svg)](https://dotnet.microsoft.com/)
 [![Platform](https://img.shields.io/badge/Platform-Linux-orange.svg)](https://kernel.org)
 [![Desktop](https://img.shields.io/badge/Desktop-KDE%20%7C%20GNOME%20%7C%20XFCE-brightgreen.svg)](#)
 
@@ -69,7 +69,7 @@ QuackQuackSearch is designed as a modular solution across 4 projects:
 ## 📋 System Requirements
 
 - **Operating System:** Linux (Kernel 5.x or newer) with x86_64 or ARM64 architecture
-- **Runtime / SDK:** [.NET 10.0 SDK or Runtime](https://dotnet.microsoft.com/download)
+- **Runtime / SDK:** [.NET 11.0 SDK or Runtime](https://dotnet.microsoft.com/download)
 - **Desktop Environment (optional):** Any desktop environment (KDE Plasma 6 recommended for native KRunner integration)
 
 ---

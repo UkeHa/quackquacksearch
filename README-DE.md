@@ -58,7 +58,7 @@ QuackQuackSearch ist modular in 4 Komponenten aufgebaut:
 ## 📋 Systemvoraussetzungen
 
 - **Betriebssystem:** Linux (Kernel 5.x oder neuer) mit x86_64- oder ARM64-Architektur
-- **Laufzeitumgebung / SDK:** [.NET 10.0 SDK oder Runtime](https://dotnet.microsoft.com/download)
+- **Laufzeitumgebung / SDK:** [.NET 11.0 SDK oder Runtime](https://dotnet.microsoft.com/download)
 - **Desktop (optional):** Beliebige Desktop-Umgebung (KDE Plasma 6 empfohlen für KRunner-Integration)
 
 ---

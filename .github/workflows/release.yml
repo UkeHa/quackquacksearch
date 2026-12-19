@@ -23,11 +23,10 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y dpkg rpm flatpak ostree desktop-file-utils file
 
-      - name: Setup .NET 10
+      - name: Setup .NET 11
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'
-          dotnet-quality: 'preview'
+          dotnet-version: '11.0.x'
 
       - name: Run Tests
         run: dotnet test QuackQuackSearch.slnx --configuration Release
@@ -88,6 +87,11 @@ jobs:
         run: |
           ./packaging/appimage/build-appimage.sh "${{ steps.vars.outputs.tag }}" x86_64 dist/sc-x64 quackquacksearch-linux-x86_64.AppImage
           ./packaging/appimage/build-appimage.sh "${{ steps.vars.outputs.tag }}" aarch64 dist/sc-arm64 quackquacksearch-linux-aarch64.AppImage
+
+      - name: Build KDE Store KRunner Archives (self-contained, x64 & arm64)
+        run: |
+          ./packaging/kde-store/build-kde-store.sh linux-x64 quackquacksearch-krunner-linux-x64.tar.gz
+          ./packaging/kde-store/build-kde-store.sh linux-arm64 quackquacksearch-krunner-linux-arm64.tar.gz
 
       - name: Generate Changelog & Release Notes
         run: |
@@ -159,6 +163,8 @@ jobs:
             quackquacksearch-linux-aarch64.AppImage
             quackquacksearch-linux-x64.tar.gz
             quackquacksearch-linux-arm64.tar.gz
+            quackquacksearch-krunner-linux-x64.tar.gz
+            quackquacksearch-krunner-linux-arm64.tar.gz
             CHANGELOG.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

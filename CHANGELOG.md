@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Upgraded all projects (`Core`, `Daemon`, `Cli`, `Gui`, `Tests`), CI/CD workflows (`.github/workflows/ci.yml`, `.github/workflows/release.yml`), Arch PKGBUILDs, and documentation from .NET 10 (`net10.0`) to .NET 11 (`net11.0`).
+- Updated `install.sh` to install prebuilt binaries from `lib/{cli,daemon,gui}` without requiring the .NET SDK when present, while keeping source compilation (`src/`) as a fallback.
+
+### Added
+- Added KDE Store / KRunner packaging script (`packaging/kde-store/build-kde-store.sh`) to build self-contained `quackquacksearch-krunner-linux-{x64,arm64}.tar.gz` archives compatible with `krunner-plugininstaller`.
+- Integrated KDE Store self-contained KRunner archive builds into `.github/workflows/release.yml`.
+
 ---
 
 ## [0.1.15] - 2026-10-17
